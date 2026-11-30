@@ -761,3 +761,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .hero .phead{display:block}
 .hero .phead h1{max-width:20ch}
 .hero .phead .lede{margin-top:32px;max-width:680px;padding-bottom:0}
+
+/* Status tags are labels, not buttons: plain text, no pill outline. */
+.case-meta .tag,.duo-meta .tag,.case.c-white .tag{border:0;border-radius:0;padding:0;font-weight:500}
