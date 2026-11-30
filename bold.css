@@ -764,3 +764,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 /* Status tags are labels, not buttons: plain text, no pill outline. */
 .case-meta .tag,.duo-meta .tag,.case.c-white .tag{border:0;border-radius:0;padding:0;font-weight:500}
+
+/* Case studies page head: same stacked layout as Home. Eyebrow, headline, then intro under it. */
+.pagehead .phead{display:block}
+.pagehead .phead h1{margin-top:0}
+.pagehead .phead .intro{margin-top:24px;max-width:680px;padding-bottom:0}
