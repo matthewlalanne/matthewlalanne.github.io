@@ -140,3 +140,6 @@ h3{font-size:26px;line-height:1.14}
 .rc .sec.soft{--accent:#A94522}
 .rc .sec .eyebrow,.rc .sec .label{color:#A94522}
 .rc .plain a{color:#A94522}
+.rc .cs .sub{color:#E6D8CC}
+.rc .cs .meta div,.rc .cs .conf{color:#C4B4A7}
+.rc .cs .meta div{border-top-color:rgba(255,236,220,.18)}
