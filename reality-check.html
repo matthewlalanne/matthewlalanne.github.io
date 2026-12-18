@@ -294,9 +294,9 @@ html.js .rc .cs .stack.in img:nth-child(3){transform:rotate(6deg);transition-del
   <div class="cards tint stagger reveal"><div><b>Which week is this?</b><span>People kept thinking they’d made their weekly pick when they hadn’t. Reminders didn’t fix it, because it wasn’t a memory problem. I rebuilt the app around the episode, and the missed picks stopped.</span></div><div><b>The editor follows the show</b><span>The screen for entering each episode’s results was in the order the scoring needed. I rebuilt it in the order I remember an episode, which is the order it airs.</span></div><div><b>One person, several leagues</b><span>Everything in the app belongs to you, to a league or to a show. Most of my bugs came from putting something at the wrong level.</span></div></div>
   <div class="overview reveal" style="margin-top:72px">
     <div class="measure"><div class="label">How I tested it</div>
-      <p>My testers are my friends and family, and that limits what I can learn from them.</p>
+      <p>My testers are my friends and family. That is a biased sample, and it limits what I can learn from them.</p>
       <p>They’re playing to win, not to test, and when something goes wrong they often assume they did it. Early on my husband and a few others told me the picks were confusing, and that is what started the rebuild described below. Comments like that were rare.</p>
-      <p>So I didn’t wait for opinions. I watched for three things I could trust.</p></div>
+      <p>So I relied on what people did more than on what they said. I watched for three signals.</p></div>
     <div class="measure"><div class="label">What I watched for</div>
       <p><b>Questions.</b> If someone asks in the chat, the screen didn’t answer it.</p>
       <p><b>Behavior.</b> A missed pick, or a text asking me to reopen one.</p>
@@ -340,23 +340,23 @@ html.js .rc .cs .stack.in img:nth-child(3){transform:rotate(6deg);transition-del
 <p>The family league played for money, so a missed pick cost something.</p>
 <h3 class="gap">The obvious fix was already there</h3>
 <p>A reminder went out 12 hours before every episode. They got it, and they still missed.</p>
-<p>They hadn’t forgotten. They had made a pick, but for the wrong episode, and the app let them believe they were done.</p>
+<p>They hadn’t forgotten. They had made a pick, but for the wrong episode, and the app gave them no feedback that said so.</p>
 <h3 class="gap">Why it happened</h3>
 <p>Picks lock before the episode airs. The moment they locked, the app moved on and opened next week’s question, before anyone had watched this week’s episode. So on the night of the show the screen was already asking about an episode a week away, and a pick made then went to the wrong week.</p>
-<p>The layout made it worse. A tab called Predictions held this week’s pick, the season pick and old weeks on one page, so “I made a pick” felt true no matter which one you’d touched.</p></div></div>
+<p>The information architecture made it worse. A tab called Predictions held this week’s pick, the season pick and old weeks on one page, so “I made a pick” felt true no matter which one you’d touched.</p></div></div>
   <div class="dec"><div class="reveal r"><div class="panel"><div class="phones n1 stagger reveal"><figure class="fig" id="fig10"><div class="frame"><img src="/img/rc/10-episode-page-recap.jpg" alt="Episode 6 screen with a Who went home card showing a photo and Out badge, a green check You called it card, a table of immunity, journey and vote, then the start of the recap." width="600" height="1304" loading="lazy" decoding="async"><button type="button" class="enlarge ov" data-fig="10" aria-label="Enlarge: One page per episode: who went home, how you did, then the recap."><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
   <figcaption><span>One page per episode: who went home, how you did, then the recap.</span></figcaption></figure></div></div></div><div class="text reveal"><h3>I made the episode the unit</h3>
-<p>I stopped organizing by feature. Four changes followed from that.</p>
+<p>Players think in episodes, so I rebuilt the navigation around the episode and stopped organizing by feature. That matched the app to their mental model. Four changes followed.</p>
 <ol><li><b>Every episode got its own page.</b> Picks, results and the recap live together. If you want to know what you picked, you go to that episode.</li>
 <li><b>The app moves forward when the episode is posted, not when a timer runs out.</b> My first rule was “open next week 24 hours after air”. That broke right away: Amazing Race episode 4 opened for picks while episode 3 still had no results.</li>
 <li><b>One lock time, written on the screen.</b> Lock time followed each phone’s clock, so my Mountain and Pacific leagues locked later than the East Coast one. With money involved, that’s unfair. Now it’s one hour before the Eastern air time for everyone, and the screen says “7 PM ET”.</li>
 <li><b>The pick moved to the top of Home.</b> It’s the only thing in the app with a deadline, so it goes first.</li></ol>
-<p class="trade">What it cost: standings are the fun part, and they now sit lower on Home. I decided a missed pick is worse than one more scroll.</p></div></div>
+<p class="trade">The trade-off: standings are the fun part, and they now sit lower on Home. I decided a missed pick is worse than one more scroll.</p></div></div>
   <div class="dec"><div class="reveal l"><div class="panel"><div class="phones n2 stagger reveal"><figure class="fig" id="figb3"><div class="frame"><img src="/img/rc/02-weekly-calls-lock-in.jpg" alt="Phone screen for Episode 10 with a countdown badge, a single Who gets voted out card with one castaway chosen, a Not saved yet note, and a green Lock in button at the bottom." width="600" height="1304" loading="lazy" decoding="async"><button type="button" class="enlarge ov" data-fig="b3" aria-label="Enlarge: Before: A name in the dropdown looked finished, but nothing saved until you pressed Lock in."><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
   <figcaption><span><b class="tag">Before</b> A name in the dropdown looked finished, but nothing saved until you pressed Lock in.</span></figcaption></figure><figure class="fig" id="fig01"><div class="frame"><img src="/img/rc/39-picker-tap-to-save.jpg" alt="Sheet titled Who gets voted out, with the line Tap a name and it’s saved under the title. It lists nine castaways with round photos and names, and has a Close link at the top right." width="600" height="1299" loading="lazy" decoding="async"><button type="button" class="enlarge ov" data-fig="01" aria-label="Enlarge: Now: Tap Pick now and the cast opens as a short list. A tap on a name saves it, and the sheet says so."><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
   <figcaption><span><b class="tag">Now</b> Tap Pick now and the cast opens as a short list. A tap on a name saves it, and the sheet says so.</span></figcaption></figure></div></div></div><div class="text reveal"><h3>Then the Lock in button caused its own confusion</h3>
-<p>A filled-in dropdown looks finished, so I added a Lock in button and nothing saved until you pressed it. I thought that made the last step hard to miss. It did the opposite. People chose a name, saw it sitting in the dropdown and left without pressing the button, so nothing was saved.</p>
-<p>In December I took the button out. A pick now saves the moment you tap a name. The sheet says so before you choose, and you can change your pick until the lock.</p></div></div>
+<p>A filled-in dropdown looks finished, so I added a Lock in button and nothing saved until you pressed it. I thought an explicit confirm step would be hard to miss. It did the opposite. People chose a name, saw it sitting in the dropdown and left without pressing the button, so nothing was saved.</p>
+<p>In December I took the button out. A pick now autosaves the moment you tap a name. The sheet says so before you choose, and you can change your pick until the lock.</p></div></div>
   <div class="diff reveal result"><b>What happened</b><p>The wrong-week picks stopped. My husband and several others told me it’s a lot clearer now. The Lock in button caused unsaved picks later, so I removed it.</p></div>
 </div></section>
 
@@ -365,20 +365,20 @@ html.js .rc .cs .stack.in img:nth-child(3){transform:rotate(6deg);transition-del
   <div class="dec"><div class="reveal l"><div class="panel"><div class="phones n2 stagger reveal"><figure class="fig" id="figb5"><div class="frame"><img src="/img/rc/before-editor.jpg" alt="Older pink editor for Episode 3. The first card is Who went home with name chips, one selected, and exit reasons such as Voted out and Quit. A vote counter follows." width="600" height="1304" loading="lazy" decoding="async"><button type="button" class="enlarge ov" data-fig="b5" aria-label="Enlarge: Before: The editor opened on who went home. The episode title was near the end."><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
   <figcaption><span><b class="tag">Before</b> The editor opened on who went home. The episode title was near the end.</span></figcaption></figure><figure class="fig" id="fig35"><div class="frame"><img src="/img/rc/35-editor-step-opening.jpg" alt="Episode 3 editor with numbered step tabs across the top, 1. Opening selected. A Title field comes first, then Weekly calls name chips, and a Next: Tribes button." width="600" height="1304" loading="lazy" decoding="async"><button type="button" class="enlarge ov" data-fig="35" aria-label="Enlarge: Now: Steps in air order, starting with Opening."><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
   <figcaption><span><b class="tag">Now</b> Steps in air order, starting with Opening.</span></figcaption></figure></div></div></div><div class="text reveal"><h3>This time I was the confused user</h3>
-<p>The editor was one long page, ordered by what the scoring cared about most. Who went home came first, because that’s the biggest number. The episode title came near the end.</p>
+<p>The editor was one long form, ordered by the data and not by the task. It followed what the scoring cared about most. Who went home came first, because that’s the biggest number. The episode title came near the end.</p>
 <p>But I fill it in right after watching, and I remember an episode the way it aired. The title, then camp, then the challenge, then Tribal. The screen made me jump around in my own memory, and that’s when I’d skip something.</p>
 <p class="trade">A mistake here isn’t small. What I enter updates every league playing that show.</p></div></div>
   <div class="dec"><div class="reveal r"><div class="panel"><div class="phones n2 stagger reveal"><figure class="fig" id="fig36"><div class="frame"><img src="/img/rc/36-editor-step-tribal.jpg" alt="Episode 3 editor on tab 5 of 7. Two cards of name chips, Lost their vote and Shot in the Dark, with Back and Next: Recap buttons at the bottom." width="600" height="1304" loading="lazy" decoding="async"><button type="button" class="enlarge ov" data-fig="36" aria-label="Enlarge: Now: Tribal is its own step."><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
   <figcaption><span><b class="tag">Now</b> Tribal is its own step.</span></figcaption></figure><figure class="fig" id="fig37"><div class="frame"><img src="/img/rc/37-editor-step-review.jpg" alt="Episode 3 editor on the last tab. A Points this episode list gives each castaway a reason line and a total, such as +4 or +2, above a Save episode button." width="600" height="1304" loading="lazy" decoding="async"><button type="button" class="enlarge ov" data-fig="37" aria-label="Enlarge: Now: Review shows the points before you save."><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
   <figcaption><span><b class="tag">Now</b> Review shows the points before you save.</span></figcaption></figure></div></div></div><div class="text reveal"><h3>I checked my own assumption</h3>
-<p>I laid out the steps in air order. Then I stopped, because “the order of an episode” was just my feeling as a fan. So I had it checked season by season against recent Survivor, plus The Amazing Race and The Traitors for later.</p>
+<p>I laid out the steps in air order. Then I stopped, because “the order of an episode” was just my feeling as a fan. So I validated it season by season against recent Survivor, plus The Amazing Race and The Traitors for later.</p>
 <p><b>One finding changed the design.</b> Seven of the last ten Survivor seasons had an episode with two Tribal Councils. My editor had one set of vote boxes. I’d been squeezing those episodes in and hoping.</p>
-<ul><li><b>One step at a time, in air order:</b> Opening, Tribes, Challenges, Found and won, Tribal, Recap, Review.</li>
+<ul><li><b>A stepped flow, in air order:</b> Opening, Tribes, Challenges, Found and won, Tribal, Recap, Review.</li>
 <li><b>Each Tribal Council is its own step,</b> showing only the people who were there.</li>
-<li><b>Steps that don’t apply go away.</b> On the old page every section was always open, so every section was a question: did this happen? Now I’m asked less.</li>
-<li><b>Review is the last step,</b> because of what a mistake costs. It shows what each person will score before I save.</li></ul>
+<li><b>Progressive disclosure: steps that don’t apply go away.</b> On the old page every section was always open, so every section was a question: did this happen? Now I’m asked less.</li>
+<li><b>Review is the last step,</b> for error prevention, because a mistake reaches every league. It shows what each person will score before I save.</li></ul>
 <p class="trade">What I got wrong: my first order had one step for all advantages. It was tidy, and it broke my own rule. Finding an idol happens at camp. Playing it happens at Tribal. They became two.</p></div></div>
-  <div class="diff reveal result"><b>How I review now</b><p>A checklist review of the new editor came back clean. Then I sat down and entered a real episode, and I found five problems the checklist hadn’t. Now I review every flow by using it start to finish myself.</p></div>
+  <div class="diff reveal result"><b>How I review now</b><p>A checklist audit of the new editor came back clean. Then I sat down and entered a real episode, and I found five usability problems the checklist hadn’t. Now every review includes an end-to-end walkthrough of the real task.</p></div>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -394,13 +394,13 @@ html.js .rc .cs .stack.in img:nth-child(3){transform:rotate(6deg);transition-del
 <ul><li><b>You.</b> Your name, your photo, and whether you use light or dark mode.</li>
 <li><b>A league.</b> The chat, the standings, your notification settings.</li>
 <li><b>A show.</b> The episodes, the results, the recap.</li></ul>
-<p>Each bug was something sitting at the wrong level. The recap belongs to the show, so reading it once should clear it everywhere. Chat belongs to the league, so its settings do too.</p>
+<p>Each bug was something scoped to the wrong object. The recap belongs to the show, so reading it once should clear it everywhere. Chat belongs to the league, so its settings do too.</p>
 <h3 class="gap">Where it is now</h3>
 <ul><li>Reading an episode in one league marks it read in your others for that show.</li>
 <li>Notifications are set per league and clear once you’ve seen the thing. Message previews start off, because anyone can read a lock screen.</li>
 <li>The switcher stayed in the header, because people already understood it there. A dot on a league says why it’s there.</li>
 <li>Switching keeps you on the same tab, because you changed league and not what you were doing.</li></ul>
-<p class="trade">What came next: I found this model by fixing bugs, which is backwards. The first thing it couldn’t answer was what happens when a season ends, because a league had no “over” state. That was the first piece I designed from the model. A finished league now opens on its champion and the final standings, and it moves under Past on your list of leagues. The commissioner can start the next season with the same people in one tap. Chat closes a week after the finale and stays readable.</p></div></div>
+<p class="trade">What came next: I found this object model by fixing bugs, which is backwards. The first thing it couldn’t answer was what happens when a season ends, because a league had no “over” state. That was the first piece I designed from the model. A finished league now opens on its champion and the final standings, and it moves under Past on your list of leagues. The commissioner can start the next season with the same people in one tap. Chat closes a week after the finale and stays readable.</p></div></div>
 </div></section>
 
 <section class="sec tint-purple"><div class="wrap">
@@ -410,9 +410,9 @@ html.js .rc .cs .stack.in img:nth-child(3){transform:rotate(6deg);transition-del
   <figcaption><span>Home at a large text size. The pick row wraps so nothing cuts off.</span></figcaption></figure></div></div></div><div class="text reveal"><h3>Dark mode had no single background to check</h3>
 <p>Dark mode sits on a dusk sky, and the cards are see-through so the sky shows behind them.</p>
 <p>That breaks the normal way of checking contrast. A contrast check compares two colors. Here the background isn’t one color. It changes with where the card sits on the sky.</p>
-<p>So I took real screenshots and measured the text over the lightest, pinkest part of the sky. Grey hint text came out at 4.2:1, so I darkened it to 4.9:1.</p>
+<p>So I took real screenshots and measured the text over the lightest, pinkest part of the sky. Grey hint text came out at 4.2:1, under the 4.5:1 that WCAG AA asks for, so I darkened it to 4.9:1.</p>
 <h3 class="gap">Large text gave me a rule</h3>
-<p>I ran the whole app at a large accessibility size and four things broke. They all had the same cause: text inside a fixed shape, like initials in a circle. So the rule is that what’s inside a fixed shape stays put, and the text next to it grows.</p>
+<p>I ran the whole app at a large Dynamic Type size and four things broke. They all had the same cause: text inside a fixed shape, like initials in a circle. So the rule is that what’s inside a fixed shape stays put, and the text next to it grows.</p>
 <p class="trade">Still to do: a full VoiceOver run on a real phone.</p></div></div>
 </div></section>
 
@@ -436,7 +436,7 @@ html.js .rc .cs .stack.in img:nth-child(3){transform:rotate(6deg);transition-del
 <section class="sec"><div class="wrap">
   <div class="reveal"><div class="head"><div class="label">December 2026</div><h2>Opening it to people I don’t know</h2></div></div>
   <div class="text reveal measure">
-    <p>Friends watch on different nights, so the app has to keep each episode’s result hidden until you choose to see it. The tour promised that, but the Episodes list was showing who went home. I found it while reviewing how other reality TV fantasy apps are designed. Now an episode you haven’t opened says “Results are in. Tap to see.”, and the alert says results are in without naming anyone.</p>
+    <p>Friends watch on different nights, so the app has to keep each episode’s result hidden until you choose to see it. The onboarding tour promised that, but the Episodes list was showing who went home. I found it while reviewing how other reality TV fantasy apps are designed. Now an episode you haven’t opened says “Results are in. Tap to see.”, and the alert says results are in without naming anyone.</p>
     <p>The Traitors is the third show, and leagues are open before its January 14 premiere. It has its own scoring and editor steps, and it can end with more than one winner.</p>
     <p>A public app can’t ship a network’s cast photos. For The Traitors I used a free-to-use illustration pack and gave each cast member the face that looks most like them.</p>
   </div>
@@ -445,8 +445,8 @@ html.js .rc .cs .stack.in img:nth-child(3){transform:rotate(6deg);transition-del
 <section class="sec"><div class="wrap">
   <div class="reveal"><div class="head"><div class="label">Looking back</div><h2>What I’d do differently</h2></div></div>
   <div class="takes stagger reveal">
-    <div><b>Decide what belongs to what first</b><p>Three bugs came from one cause: I hadn’t decided what belongs to a person, a league or a show. I worked that out by fixing the bugs. Next time I’d draw that map before the first screen.</p></div>
-    <div><b>Start the Figma file on day one</b><p>For the first couple of months the only record of the design was the app. More than once I wanted to compare an old screen with a new one and had no picture of the old one. Now the design goes into Figma first.</p></div>
+    <div><b>Define the object model first</b><p>Three bugs came from one cause: I hadn’t defined which object owns what, the person, the league or the show. I found the model by fixing bugs. Next time I’d map the objects and how they relate before I design the first screen.</p></div>
+    <div><b>Keep a design source of truth from day one</b><p>For the first couple of months the only record of the design was the app. More than once I wanted to compare an old screen with a new one and had no picture of the old one. Now the design goes into Figma first.</p></div>
     <div><b>Ask what a feature costs to run</b><p>One background job checked every league once a minute and cost about $91 in a month. My first fix still cost about $55 the next month. Now I estimate the cost before a feature ships, and the app switches its own billing off past a set limit.</p></div>
   </div>
 </div></section>
