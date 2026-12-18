@@ -6,7 +6,7 @@
 h2{font-size:clamp(30px,3.4vw,44px);line-height:1.08}
 h3{font-size:26px;line-height:1.14}
 .cs{border-radius:40px 40px 0 0;margin:0}
-.rc .cs{background:#2A1842}
+.rc .cs{background:#17120F}
 .ce .cs,.mts .cs{background:#14244F}
 .cs h1,.rc .cs h1{font-size:clamp(36px,4.6vw,60px);line-height:1.05;font-weight:500;letter-spacing:-0.025em}
 .cs .sub{font-size:20px}
@@ -30,7 +30,7 @@ h3{font-size:26px;line-height:1.14}
 /* Screenshot panels: flat white, so app screens are not sitting on a lilac wash over the tan. */
 .rc .panel{background:#fff}
 .rc .sec:not(.soft) .panel{background:var(--paper2)}
-.rc .panel.dark{background:#2A1842}
+.rc .panel.dark{background:#17120F}
 .rc .cards.tint>div{background:#fff;border-color:var(--line)}
 
 /* No panels at all: screenshots sit straight on the page with their own corners and a soft shadow. */
@@ -129,3 +129,5 @@ h3{font-size:26px;line-height:1.14}
 @media (max-width:1000px){.proto-grid{grid-template-columns:1fr;gap:40px}.proto-phone{max-width:390px}}
 .proto-grid>*{min-width:0}
 .proto-frame{width:100%;max-width:390px}
+
+.rc .cs h1 em{color:#F28F66}
