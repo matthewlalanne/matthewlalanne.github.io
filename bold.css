@@ -773,3 +773,10 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 /* Reality Check cards follow the app's Survivor colors (green and gold), not purple. */
 .c-purple.c-rc{background:#1D3326;color:#E6EBE1}
 .c-purple.c-rc .meta,.c-purple.c-rc .stat span,.c-purple.c-rc .case-meta,.c-purple.c-rc .case-note,.c-purple.c-rc .case-stat{color:#C2CEBF}
+
+/* Status tags: quieter than the project name. Small, muted, with an icon, so they read as a note and not a button. */
+.case-meta .tag,.duo-meta .tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:400;letter-spacing:.01em}
+.case-meta .tag::before,.duo-meta .tag::before{content:"";width:13px;height:13px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.tag.lock{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6'%3E%3Crect x='3' y='7' width='10' height='7.5' rx='1.5'/%3E%3Cpath d='M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2'/%3E%3C/svg%3E")}
+.tag.open{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M8 4.2C6.6 3 4.6 2.6 1.8 2.8v9.6c2.8-.2 4.8.2 6.2 1.4 1.4-1.2 3.4-1.6 6.2-1.4V2.8C11.4 2.6 9.4 3 8 4.2zM8 4.2v9.6'/%3E%3C/svg%3E")}
+.duo-meta .tag{padding-left:14px;border-left:1px solid currentColor}
