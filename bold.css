@@ -769,3 +769,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .pagehead .phead{display:block}
 .pagehead .phead h1{margin-top:0}
 .pagehead .phead .intro{margin-top:24px;max-width:680px;padding-bottom:0}
+
+/* Reality Check cards follow the app's Survivor colors (green and gold), not purple. */
+.c-purple.c-rc{background:#1D3326;color:#E6EBE1}
+.c-purple.c-rc .meta,.c-purple.c-rc .stat span,.c-purple.c-rc .case-meta,.c-purple.c-rc .case-note,.c-purple.c-rc .case-stat{color:#C2CEBF}
