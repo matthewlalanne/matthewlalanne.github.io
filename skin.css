@@ -143,3 +143,14 @@ h3{font-size:26px;line-height:1.14}
 .rc .cs .sub{color:#E6D8CC}
 .rc .cs .meta div,.rc .cs .conf{color:#C4B4A7}
 .rc .cs .meta div{border-top-color:rgba(255,236,220,.18)}
+/* SITE AUDIT (Dec 22) */
+/* The three summary cards jump to their section. */
+.rc .cards.tint>a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;text-decoration:none;color:inherit;transition:border-color .2s}
+.rc .cards.tint>a:hover{border-color:var(--accent)}
+.rc .cards.tint>a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.rc .cs .btns{margin-top:28px}
+.rc .cs .btns+.conf.get{margin:14px 0 36px}
+/* The rust labels were meant for Reality Check only. Spectrum case studies go back to the site blue. */
+.rc.ce,.rc.mts{--accent:#2559E0}
+.rc.ce .sec,.rc.mts .sec{--accent:#2559E0}
+.rc.ce .sec .label,.rc.mts .sec .label,.rc.ce .sec .eyebrow,.rc.mts .sec .eyebrow{color:#2559E0}
