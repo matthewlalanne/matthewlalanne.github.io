@@ -802,6 +802,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:560px){.duo-meta .tag{padding-left:0;border-left:0}}
 
 /* Password page */
+.staticrypt-body main{min-height:calc(100vh - 180px)}
 .gate{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:center;padding-top:56px;padding-bottom:112px}
 .gate h1{font-size:clamp(32px,4vw,56px);line-height:1.06}
 .gate .intro{font-size:20px;line-height:1.5;margin:24px 0 0;max-width:36ch}

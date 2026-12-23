@@ -154,3 +154,14 @@ h3{font-size:26px;line-height:1.14}
 .rc.ce,.rc.mts{--accent:#2559E0}
 .rc.ce .sec,.rc.mts .sec{--accent:#2559E0}
 .rc.ce .sec .label,.rc.mts .sec .label,.rc.ce .sec .eyebrow,.rc.mts .sec .eyebrow{color:#2559E0}
+/* Reality Check header and accents match its green cards on Home and Case studies. Spectrum pages keep blue. */
+.rc:not(.ce):not(.mts) .cs{background:#1D3326}
+.rc:not(.ce):not(.mts) .cs h1 em,.rc:not(.ce):not(.mts) .cs .label{color:#F0C060}
+.rc:not(.ce):not(.mts) .cs .sub{color:#E6EBE1}
+.rc:not(.ce):not(.mts) .cs .meta div,.rc:not(.ce):not(.mts) .cs .conf{color:#C2CEBF}
+.rc:not(.ce):not(.mts) .cs .meta div{border-top-color:rgba(255,255,255,.18)}
+.rc:not(.ce):not(.mts),.rc:not(.ce):not(.mts) .sec{--accent:#2C6546}
+.rc:not(.ce):not(.mts) .sec .label,.rc:not(.ce):not(.mts) .sec .eyebrow{color:#2C6546}
+.rc:not(.ce):not(.mts) .sec.tint-purple{background:#E9EFE4}
+.rc:not(.ce):not(.mts) .fig figcaption .tag{color:#2C6546}
+.rc:not(.ce):not(.mts) .trade,.rc:not(.ce):not(.mts) .diff{border-left-color:#2C6546}
