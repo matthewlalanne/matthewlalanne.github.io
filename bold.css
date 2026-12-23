@@ -248,9 +248,9 @@ footer{border-top:1px solid rgba(255,255,255,.12)}
 .abx-intro h1{font-size:clamp(44px,7vw,104px);max-width:14ch;margin-bottom:72px}
 .abx-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:80px;align-items:start}
 .abx-me img{display:block;width:100%;height:auto;border-radius:20px}
-.abx-me ul{list-style:none;margin:24px 0 0;padding:0;font-size:15px;color:var(--muted);line-height:1.45}
-.abx-me li{padding:12px 0;border-top:1px solid var(--line)}
-.abx-me li b{display:block;color:var(--ink);font-weight:600;font-size:16px}
+.abx-facts{list-style:none;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;font-size:15px;color:var(--muted);line-height:1.45}
+@media(max-width:1000px){.abx-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}}
+.abx-facts li b{display:block;color:var(--ink);font-weight:600;font-size:16px}
 .abx-grid .bio{max-width:680px}
 .abx-card{border-radius:40px 40px 0 0;margin-top:-40px;padding:104px 0 136px;position:relative}
 .abx-card.white{background:#fff}
