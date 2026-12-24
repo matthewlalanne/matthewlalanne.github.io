@@ -313,7 +313,7 @@ html.js .rc .cs .stack.in img:nth-child(3){transform:rotate(6deg);transition-del
       <img class="proto-poster" src="/img/rc/51-home-photos.jpg" alt="" width="600" height="1301" loading="lazy">
       <button type="button" class="proto-start" id="protoStart">Start the prototype</button>
     </div>
-    <p class="proto-note">Loads about 4 MB. The leagues are made up.</p>
+    <p class="proto-note">Loads about 2.5 MB. The leagues are made up.</p>
   </div>
 </div></div></section>
 
@@ -446,5 +446,7 @@ html.js .rc .cs .stack.in img:nth-child(3){transform:rotate(6deg);transition-del
 })();
 </script>
 <script src="/site.js"></script>
-<script>(function(){var b=document.getElementById('protoStart'),f=document.getElementById('protoFrame');if(!b||!f)return;b.addEventListener('click',function(){var i=document.createElement('iframe');i.src='/app/';i.title='Reality Check prototype with made-up data';i.setAttribute('allow','clipboard-write');f.innerHTML='';f.appendChild(i);f.classList.add('on');i.focus()})})();</script>
+<script>(function(){var b=document.getElementById('protoStart'),f=document.getElementById('protoFrame');if(!b||!f)return;function seed(){try{var s=localStorage;if(!s.getItem('outlast:last-league'))s.setItem('outlast:last-league','{"playerId":"fake-me","leagueKey":"survivor-league"}');if(!s.getItem('rc-tour-v1-fake-me'))s.setItem('rc-tour-v1-fake-me','1')}catch(e){}}
+var own=document.querySelector('.proto-links a');if(own)own.addEventListener('click',seed);
+b.addEventListener('click',function(){seed();b.disabled=true;b.textContent='Loading…';var i=document.createElement('iframe');i.src='/app/';i.title='Reality Check prototype with made-up data';i.setAttribute('allow','clipboard-write');i.style.cssText='position:absolute;inset:0;opacity:0';f.appendChild(i);var n=0,t=setInterval(function(){var d=null;try{d=i.contentDocument}catch(e){}if((d&&d.body&&d.body.innerText.trim().length>60)||++n>100){clearInterval(t);Array.prototype.slice.call(f.children).forEach(function(c){if(c!==i)c.remove()});i.style.cssText='';f.classList.add('on');i.focus()}},150)})})();</script>
 </body></html>
