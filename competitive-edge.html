@@ -27,16 +27,32 @@
     <form id="staticrypt-form" action="#" method="post" novalidate>
       <label class="pw" for="staticrypt-password">Password</label>
       <div class="gate-field" id="field">
-        <input id="staticrypt-password" type="password" name="password" autocomplete="current-password" aria-describedby="err" />
+        <input id="staticrypt-password" type="password" name="password" autocomplete="current-password" />
         <button type="button" id="toggle" aria-label="Show password">Show</button>
       </div>
-      <div id="err" class="gate-err" role="alert">That password didn't match. Check for typos and try again.</div>
-      <label id="staticrypt-remember-label" class="gate-remember hidden"><input id="staticrypt-remember" type="checkbox" name="remember" /> Remember me on this device</label>
+      <div id="err" class="gate-err" role="alert"></div>
+      <label id="staticrypt-remember-label" class="gate-remember hidden"><input id="staticrypt-remember" type="checkbox" name="remember" checked /> Remember me on this device</label>
       <button type="submit" class="pill">Open case study</button>
     </form>
     <p class="gate-ask">Don’t have it? <a href="mailto:lalanne.matthew@gmail.com?subject=Competitive%20Edge%20case%20study">Email me</a> and I’ll send the password with my reply.</p>
   </div>
 </div>
+<script>
+/* Shows the password box while the locked page is still arriving. A password typed early is kept and used when it lands. */
+(function(){
+  var $=function(i){return document.getElementById(i)},form=$("staticrypt-form"),input=$("staticrypt-password"),err=$("err"),btn=form.querySelector("button[type=submit]");
+  window.gate={waiting:false,ready:false,
+    fail:function(t){err.textContent=t;err.classList.add("show");$("field").classList.add("err");input.setAttribute("aria-invalid","true");input.setAttribute("aria-describedby","err")},
+    clear:function(){err.textContent="";err.classList.remove("show");$("field").classList.remove("err");input.removeAttribute("aria-invalid");input.removeAttribute("aria-describedby")},
+    show:function(){$("staticrypt_loading").classList.add("hidden");$("staticrypt_content").classList.remove("hidden");$("staticrypt-remember-label").classList.remove("hidden")},
+    busy:function(on){btn.textContent=on?"Opening…":"Open case study"}};
+  input.addEventListener("input",gate.clear);
+  $("toggle").addEventListener("click",function(){var s=input.type==="password";input.type=s?"text":"password";this.textContent=s?"Hide":"Show";this.setAttribute("aria-label",s?"Hide password":"Show password");input.focus()});
+  form.addEventListener("submit",function(e){e.preventDefault();if(!input.value){e.stopImmediatePropagation();gate.fail("Enter the password.");input.focus();return}if(!gate.ready){gate.waiting=true;gate.busy(true)}});
+  var saved=false;try{saved=!!localStorage.getItem("staticrypt_passphrase")}catch(e){}
+  if(!saved&&!/staticrypt_/.test(location.hash+location.search))gate.show();
+})();
+</script>
 </main>
 <footer><div class="wrap"><span>Matthew Lalanne · Product designer · Denver, CO</span><span><a href="mailto:lalanne.matthew@gmail.com">lalanne.matthew@gmail.com</a> · <a href="https://www.linkedin.com/in/matthewlalanne">LinkedIn</a> · <a href="/resume.pdf" download="Matthew_Lalanne_Resume.pdf" aria-label="Resume, PDF download">Resume</a></span></div></footer>
 <script>
@@ -646,34 +662,18 @@ const staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
 window.onload = async function () {
   let ok = false;
   try { ok = (await staticrypt.handleDecryptOnLoad()).isSuccessful; } catch (e) {}
-  if (!ok) {
-    document.getElementById("staticrypt_loading").classList.add("hidden");
-    document.getElementById("staticrypt_content").classList.remove("hidden");
-    document.getElementById("staticrypt-password").focus({preventScroll:true});
-    if (isRememberEnabled) document.getElementById("staticrypt-remember-label").classList.remove("hidden");
-  }
+  if (!ok) gate.show();
 };
-document.getElementById("toggle").addEventListener("click", function () {
-  const i = document.getElementById("staticrypt-password");
-  const show = i.type === "password"; i.type = show ? "text" : "password";
-  this.textContent = show ? "Hide" : "Show"; this.setAttribute("aria-label", show ? templateToggleAltHide : templateToggleAltShow); i.focus();
-});
-document.getElementById("staticrypt-password").addEventListener("input", function () {
-  document.getElementById("err").classList.remove("show"); document.getElementById("field").classList.remove("err");
-});
 document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
   e.preventDefault();
   const input = document.getElementById("staticrypt-password");
-  const password = input.value, remember = document.getElementById("staticrypt-remember").checked;
+  gate.busy(true);
   let ok = false;
-  try { ok = (await staticrypt.handleDecryptionOfPage(password, remember)).isSuccessful; } catch (x) {}
-  if (!ok) {
-    document.getElementById("err").textContent = templateError;
-    document.getElementById("err").classList.add("show");
-    document.getElementById("field").classList.add("err");
-    input.select();
-  }
+  try { ok = (await staticrypt.handleDecryptionOfPage(input.value, document.getElementById("staticrypt-remember").checked)).isSuccessful; } catch (x) {}
+  if (!ok) { gate.busy(false); gate.fail(templateError); input.select(); }
 });
+gate.ready = true;
+if (gate.waiting) { gate.waiting = false; document.getElementById("staticrypt-form").requestSubmit(); }
 </script>
 <script src="/site.js"></script>
 </body>

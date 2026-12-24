@@ -190,3 +190,8 @@ h3{font-size:26px;line-height:1.14}
 @media (max-width:820px){.rc:not(.ce):not(.mts) .cs dl.meta{grid-template-columns:1fr}}
 /* Multi-Tenant Sales uses .duo for picture pairs. Home's .duo section adds 224px of padding to the same name. */
 .mts .duo{padding:0}
+/* Fixes from the December 24 review: Enlarge sits on its own board, Close keeps its size, the focus ring shows on dark, no sideways slide on small phones. */
+.rc .wide-board .frame{position:relative}
+dialog.lb .close{flex:none}
+.cs :focus-visible,footer :focus-visible{outline-color:#fff}
+@media (max-width:400px){.rc .cs{overflow-x:clip}}
